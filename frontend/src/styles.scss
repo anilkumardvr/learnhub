@@ -1,0 +1,89 @@
+// Design tokens. Colour pairs are checked for at least 4.5:1 contrast (WCAG 2.1 AA).
+$ink: #1b1f24;
+$muted: #4a5360;
+$paper: #ffffff;
+$surface: #f4f6f8;
+$accent: #0b5cad;
+$accent-ink: #ffffff;
+$success: #1a7f37;
+$radius: 10px;
+
+:root {
+  --lh-ink: #{$ink};
+  --lh-muted: #{$muted};
+  --lh-paper: #{$paper};
+  --lh-surface: #{$surface};
+  --lh-accent: #{$accent};
+  --lh-accent-ink: #{$accent-ink};
+  --lh-success: #{$success};
+  --lh-radius: #{$radius};
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--lh-ink);
+  background: var(--lh-surface);
+}
+
+a {
+  color: var(--lh-accent);
+}
+
+// A visible focus ring for keyboard users, on every interactive element.
+:focus-visible {
+  outline: 3px solid var(--lh-accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px; // touch target size
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--lh-accent);
+  border-radius: var(--lh-radius);
+  background: var(--lh-accent);
+  color: var(--lh-accent-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &--ghost {
+    background: transparent;
+    color: var(--lh-accent);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

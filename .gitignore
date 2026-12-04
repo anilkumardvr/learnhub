@@ -1,0 +1,16 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Editors
+.vscode/
+.idea/
+.DS_Store

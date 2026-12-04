@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: .NET API — build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore backend/LearnHub.Api.Tests/LearnHub.Api.Tests.csproj
+      - name: Build
+        run: dotnet build backend/LearnHub.Api.Tests/LearnHub.Api.Tests.csproj --no-restore -c Release
+      - name: Test
+        run: dotnet test backend/LearnHub.Api.Tests/LearnHub.Api.Tests.csproj --no-build -c Release --logger "trx;LogFileName=results.trx"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-test-results
+          path: backend/LearnHub.Api.Tests/TestResults
+
+  web:
+    name: Angular — test and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Unit tests
+        run: npm run test:ci
+      - name: Production build
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: frontend/dist/learnhub-web

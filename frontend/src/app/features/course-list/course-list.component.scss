@@ -1,0 +1,96 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1 1 14rem;
+
+  label {
+    font-weight: 600;
+  }
+
+  input,
+  select {
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid #8c959f;
+    border-radius: var(--lh-radius);
+    font: inherit;
+    background: var(--lh-paper);
+  }
+}
+
+.status {
+  color: var(--lh-muted);
+  min-height: 1.5em;
+}
+
+.error {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #cf222e;
+  background: #ffebe9;
+}
+
+.grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  background: var(--lh-paper);
+  border: 1px solid #d0d7de;
+  border-radius: var(--lh-radius);
+  transition: box-shadow 150ms ease-out;
+
+  &:hover,
+  &:focus-within {
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+  }
+
+  h2 {
+    margin: 0.5rem 0;
+    font-size: 1.25rem;
+  }
+
+  // Makes the whole card clickable while keeping a single link in the accessibility tree.
+  h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  p {
+    margin: 0 0 0.5rem;
+  }
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: #ddf4ff;
+  color: #0a3069;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.meta {
+  margin-top: auto !important;
+  color: var(--lh-muted);
+  font-size: 0.875rem;
+}
