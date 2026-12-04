@@ -43,7 +43,7 @@ I built it to show how I approach a front-end-led full-stack feature: clear scre
 
 ## Run it locally
 
-Prerequisites: .NET 8 SDK and Node 20.
+Prerequisites: .NET 8 SDK and Node 22.
 
 ```bash
 # API on http://localhost:5080
