@@ -30,6 +30,16 @@
               ],
               "outputHashing": "all"
             },
+            "demo": {
+              "outputHashing": "all",
+              "baseHref": "/learnhub/",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.demo.ts"
+                }
+              ]
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,
