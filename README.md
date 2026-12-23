@@ -6,6 +6,10 @@ I built it to show how I approach a front-end-led full-stack feature: clear scre
 
 ![CI](https://github.com/anilkumardvr/learnhub/actions/workflows/ci.yml/badge.svg)
 
+**Live demo:** https://anilkumardvr.github.io/learnhub/
+
+The demo runs the Angular front end on GitHub Pages with the same sample courses built in. Pages can't host the API, so an HTTP interceptor answers those calls and progress is saved in your browser. Run it locally to use the real ASP.NET Core API.
+
 ## What it does
 
 - **Course catalogue** with live search and a level filter (debounced, cancels stale requests with `switchMap`)
