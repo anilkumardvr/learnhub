@@ -1,19 +1,26 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'lh-root',
   standalone: true,
   imports: [RouterOutlet, RouterLink],
   template: `
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main" (click)="skipTo($event, main)">Skip to main content</a>
     <header class="site-header">
       <a routerLink="/" class="brand">LearnHub</a>
       <span class="tagline">Short courses, built for everyone</span>
     </header>
-    <main id="main" tabindex="-1">
+    <main #main id="main" tabindex="-1">
       <router-outlet />
     </main>
+    @if (demo) {
+      <footer class="demo-note">
+        Demo with sample data. Your progress is saved only in this browser.
+        <a href="https://github.com/anilkumardvr/learnhub">Source code, including the ASP.NET Core API</a>
+      </footer>
+    }
   `,
   styles: [
     `
@@ -56,7 +63,21 @@ import { RouterLink, RouterOutlet } from '@angular/router';
       main:focus {
         outline: none;
       }
+      .demo-note {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0 clamp(1rem, 4vw, 3rem) 2rem;
+        color: var(--lh-muted);
+      }
     `,
   ],
 })
-export class AppComponent {}
+export class AppComponent {
+  protected readonly demo = environment.demo;
+
+  /** "#main" resolves against <base href>, which would leave the current page, so move focus here. */
+  protected skipTo(event: Event, main: HTMLElement): void {
+    event.preventDefault();
+    main.focus();
+  }
+}
